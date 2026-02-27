@@ -3,7 +3,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from .serializer import UserSerializer
 from rest_framework import status
-
+from rest_framework.authentication import TokenAuthentication
 
 class UserView(APIView):
     serializer_class = UserSerializer
@@ -25,3 +25,8 @@ class UserView(APIView):
 
 
 
+class CheckToken(APIView):
+    authentication_classes = [TokenAuthentication]
+    def get(self,request):
+        user = request.user
+        return Response({'user':user.full_name},status=status.HTTP_200_OK)

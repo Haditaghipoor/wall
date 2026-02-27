@@ -10,9 +10,7 @@ class Ad(models.Model):
     title = models.CharField(_('title'), max_length=150)
     caption = models.TextField(_('caption'))
     image = models.ImageField(_('image'), upload_to='images')
-    is_public = models.BooleanField(_('is public'),default=True,
-                                    help_text=_('Public Ads will be displayed '
-                                                'in the api views.'))
+    is_public = models.BooleanField(_('is public'),default=True, help_text=_('Public Ads will be displayed ''in the api views.'))
     publisher = models.ForeignKey(settings.AUTH_USER_MODEL,blank=True,null=True, related_name='%(class)s', on_delete=models.CASCADE,
                              verbose_name=_('publisher'))
 

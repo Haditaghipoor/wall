@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'drf_spectacular',
     'drf_spectacular_sidecar',
+    'rest_framework.authtoken'
 
 
 ]
@@ -158,16 +159,11 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
     'SERVE_PUBLIC' : True,
     'SERVE_INCLUDE_SCHEMA': False,
-
-}
-
-
-SPECTACULAR_SETTINGS = {
+    'COMPONENT_SPLIT_REQUEST' :True,
     'SWAGGER_UI_DIST': 'SIDECAR',  # استفاده از فایل‌های داخلی
     'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
     'REDOC_DIST': 'SIDECAR',
 }
 
-# تنظیمات CSP برای sidecar
-CSP_DEFAULT_SRC = ("'self'", "'unsafe-inline'")
-CSP_IMG_SRC = ("'self'", "data:")
+
+
